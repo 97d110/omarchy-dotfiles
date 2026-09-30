@@ -34,6 +34,9 @@ o.bind("SUPER + SHIFT + R", "ROG Deck", "rog-deck-toggle")
 -- Quick-edit ~/.bashrc in Zed (mirrors the `bashme` shell alias / Omarchy menu entry).
 o.bind("SUPER + SHIFT + Z", "Edit .bashrc", { launch = "zed $HOME/.bashrc" })
 
+-- Clipboard history panel (separate from the default SUPER CTRL+V binding).
+o.bind("SUPER + SHIFT + V", "Clipboard history", "omarchy menu clipboard")
+
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
