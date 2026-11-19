@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Steam launch option:  maplestory-mic %command%
+# Makes the wired DualSense mic the default source only while the game runs,
+# then restores the previous default. Does not touch Bluetooth profiles.
+# If the DualSense mic is absent, runs the game unchanged.
+[ "$#" -gt 0 ] || { echo "usage: maplestory-mic COMMAND [ARGS...]" >&2; exit 2; }
+
+pat='alsa_input[.]usb-Sony_Interactive_Entertainment_DualSense'
+ds=$(pactl list short sources 2>/dev/null | awk -v p="$pat" '$2 ~ p {print $2; exit}')
+[ -n "$ds" ] || { echo "maplestory-mic: DualSense mic not found, running unchanged" >&2; "$@"; exit $?; }
+
+prev=$(pactl get-default-source 2>/dev/null)
+restore() { [ -n "$prev" ] && pactl set-default-source "$prev" 2>/dev/null; }
+trap restore EXIT
+trap 'exit 143' TERM HUP
+trap 'exit 130' INT
+
+pactl set-default-source "$ds"
+pactl set-source-mute "$ds" 0
+vol=$(pactl get-source-volume "$ds" | grep -o '[0-9]*%' | head -1 | tr -d %)
+if [ "${vol:-100}" -lt 60 ]; then
+  echo "maplestory-mic: DualSense capture volume is low (${vol}%); not changing it" >&2
+fi
+
+"$@"
