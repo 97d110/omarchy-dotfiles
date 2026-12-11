@@ -21,9 +21,8 @@ gets tracked and symlinked back into place:
   mv $KEY.pub $HOME/Work/omarchy-dotfiles/files/ssh/id_ed25519_bebski_home.pub
   $HOME/Work/omarchy-dotfiles/install.sh
 
-Then add that public key to ~/.ssh/authorized_keys on bebski-home (see
-modules/83-ssh-authorized-keys-bebski-home.sh - it does this automatically
-once the .pub is tracked here and this repo is pulled on bebski-home).
+Then add that public key to ~/.ssh/authorized_keys on bebski-home (the home
+server's own repo, omarchy-dotfiles-bebski-home, manages that file).
 EOF
   exit 0
 fi

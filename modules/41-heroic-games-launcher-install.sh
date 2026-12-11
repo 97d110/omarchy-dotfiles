@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Heroic Games Launcher (heroic-games-launcher-bin): install the package
-# itself. bebski-go only - it's the gaming laptop; bebski-home doesn't game
-# and shouldn't get a gaming-specific package pulled in.
+# itself. Gated on is_asus_laptop - this is the gaming laptop.
 #
 # Runs before 42 (which wires every installed Heroic game's dwt toggle via
 # beforeLaunchScriptPath/afterLaunchScriptPath) since installing the package
@@ -16,7 +15,9 @@
 # package being absent - never rerun once installed.
 set -uo pipefail
 
-if [ "$(hostname)" != "bebski-go" ]; then
+source "$(dirname "${BASH_SOURCE[0]}")/lib/hardware.sh"
+
+if ! is_asus_laptop; then
   exit 0
 fi
 
