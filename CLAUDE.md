@@ -21,7 +21,7 @@ server touchpoints are the `Host bebski-home` SSH entry, its access key
 - **Never pin a tool's versioned path.** Call it by name and let PATH resolve
   it, or a mise/pacman upgrade breaks it.
 - **Gate hardware-specific modules.** Source `modules/lib/hardware.sh` and
-  return early unless `is_asus_laptop`, as modules 35-37 and 41 do. No hostname
+  return early unless `is_asus_laptop`, as modules 35-38 and 41 do. No hostname
   checks - the repo assumes this one machine.
   ```sh
   source "$(dirname "${BASH_SOURCE[0]}")/lib/hardware.sh"

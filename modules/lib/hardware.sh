@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 # Shared hardware predicates for machine-specific modules.
 #
-# This repo is shared between an ASUS ROG laptop and a non-ASUS desktop, so
-# modules that drive laptop-only hardware must gate on the hardware actually
-# being present rather than assuming.
+# This repo targets a single ASUS ROG laptop, but modules that drive
+# laptop-only hardware still gate on the hardware actually being present
+# rather than assuming.
 #
 # Not sourced by install.sh: it lives in modules/lib/, and install.sh globs
 # modules/*.sh, which does not recurse.
 
 # True only on an ASUS *laptop*. asus-nb-wmi is the notebook WMI driver, so it
-# binds on ROG/ASUS laptops but not on ASUS desktop boards - which is exactly
-# the distinction needed here. The DMI vendor check alone would wrongly match
-# an ASUS motherboard in a desktop.
+# binds on ROG/ASUS laptops but not on ASUS desktop boards. The DMI vendor
+# check alone would wrongly match an ASUS motherboard.
 is_asus_laptop() {
   [ -d /sys/devices/platform/asus-nb-wmi ]
 }
