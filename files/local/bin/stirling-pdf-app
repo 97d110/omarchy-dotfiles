@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Stirling PDF as an app: start the server on open, stop it when the window closes.
+# Only stops a server this wrapper started itself.
+set -u
+URL="http://localhost:8080"
+CLASS="chrome-localhost__-Default"
+DIR="$HOME/.local/share/stirling-pdf"
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/stirling-pdf-app.lock"
+
+window_open() { hyprctl clients -j 2>/dev/null | jq -e --arg c "$CLASS" 'any(.[]; .class == $c)' >/dev/null; }
+server_up() { curl -fs -o /dev/null --max-time 2 "$URL/"; }
+
+# Already managed by another wrapper instance: just open/focus the window.
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  omarchy-launch-webapp "$URL"
+  exit 0
+fi
+
+started=0
+pgid=
+if ! pgrep -f '^/usr/bin/java .*stirling-pdf\.jar' >/dev/null && ! server_up; then
+  mkdir -p "$DIR"
+  cd "$DIR" || exit 1
+  setsid /usr/bin/stirling-pdf >>"$DIR/stirling.log" 2>&1 9>&- &
+  pgid=$!
+  started=1
+fi
+
+cleanup() {
+  if [ "$started" = 1 ]; then
+    kill -TERM -- "-$pgid" 2>/dev/null
+    for _ in $(seq 20); do kill -0 "-$pgid" 2>/dev/null || break; sleep 0.5; done
+    kill -KILL -- "-$pgid" 2>/dev/null
+    pkill -u "$(id -u)" -x soffice.bin 2>/dev/null
+  fi
+}
+trap cleanup EXIT
+trap 'exit 143' TERM INT HUP
+
+# Wait up to ~90s for the server.
+for _ in $(seq 90); do server_up && break; sleep 1; done
+server_up || { omarchy-notification-send "Stirling PDF" "Server did not start" 2>/dev/null; exit 1; }
+
+omarchy-launch-webapp "$URL"
+
+# Wait for the window to appear (browser may hand off and return at once).
+for _ in $(seq 30); do window_open && break; sleep 0.5; done
+# Then wait for it to close.
+while window_open; do sleep 1; done

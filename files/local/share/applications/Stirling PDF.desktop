@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Stirling PDF
+Comment=Stirling PDF
+Exec=/home/bebskigo/.local/bin/stirling-pdf-app
+Terminal=false
+Type=Application
+Icon=stirling-pdf
+StartupNotify=true
+StartupWMClass=chrome-localhost__-Default
