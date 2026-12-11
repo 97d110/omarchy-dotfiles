@@ -8,7 +8,9 @@ description: Keep ~/Work/omarchy-dotfiles in sync whenever a persistent Omarchy/
 `~/Work/omarchy-dotfiles` is this machine's single source of truth for
 Omarchy/Hyprland/shell/git/ssh/gh configuration. Whenever you make (or are
 asked to make) a persistent config change on this machine, follow this
-workflow before considering the task done.
+workflow before considering the task done. This repo covers one machine,
+`bebski-go` (the laptop); the home server `bebski-home` uses the separate repo
+`omarchy-dotfiles-bebski-home`.
 
 ## 1. Is the touched file already tracked?
 
@@ -16,7 +18,7 @@ Check whether the live path is a symlink into the repo:
 
 ```bash
 readlink ~/.config/hypr/bindings.lua
-# -> /home/bebskihome/Work/omarchy-dotfiles/files/config/hypr/bindings.lua  = tracked, nothing else to do
+# -> ~/Work/omarchy-dotfiles/files/config/hypr/bindings.lua  = tracked, nothing else to do
 ```
 
 If it's already a symlink into the repo, your edit already changed the repo.
